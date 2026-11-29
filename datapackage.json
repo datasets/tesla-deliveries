@@ -1,20 +1,20 @@
 {
   "name": "tesla-deliveries",
   "title": "Tesla Vehicle Production and Deliveries, Quarterly, 2015-2026",
-  "description": "Tesla's quarterly vehicle production and deliveries, total and by model group, from Q1 2015 to Q3 2026, taken from Tesla's own SEC filings on EDGAR: the production and deliveries releases, the quarterly update decks and the 10-Q/10-K reports. Each row gives the exact figure where Tesla later published one, keeps the first-reported release figure alongside, and cites the filing's accession number and document URL. Updated quarterly from SEC EDGAR.",
+  "description": "Tesla's quarterly vehicle production and deliveries, total and by model group, from Q1 2015 to Q3 2026, taken from Tesla's own SEC filings on EDGAR: the production and deliveries releases, the quarterly update decks and shareholder letters, and the 10-Q/10-K reports. Each row gives the latest exact figure extracted where available, keeps the first-reported release figure alongside, and cites the filing's accession number and document URL. Updated quarterly from SEC EDGAR.",
   "version": "1.0.0",
   "status": "monitored",
   "homepage": "https://github.com/datasets/tesla-deliveries",
   "licenses": [
     {
       "name": "other-pd",
-      "title": "Public domain: factual figures from public SEC filings. Counts of vehicles are facts, which US copyright does not protect, and the SEC says \"Information presented on sec.gov is considered public information and may be copied or further distributed by users of the web site without the SEC's permission. Please consider appropriate citation to the SEC as the source.\"",
+      "title": "Public domain factual vehicle counts. Source: Tesla, Inc., via SEC EDGAR. Short quotations provide provenance; this label does not assert that Tesla's complete filings or press releases are public domain. Counts of vehicles are facts, which US copyright does not protect, and the SEC says \"Information presented on sec.gov is considered public information and may be copied or further distributed by users of the web site without the SEC's permission. Please consider appropriate citation to the SEC as the source.\"",
       "path": "https://www.sec.gov/about/privacy-information"
     }
   ],
   "sources": [
     {
-      "title": "Tesla, Inc. filings on SEC EDGAR (CIK 0001318605): 8-K exhibit 99.1 production and deliveries releases and quarterly update decks, 10-Q and 10-K",
+      "title": "Tesla, Inc. filings on SEC EDGAR (CIK 0001318605): 8-K exhibit 99.1 production and deliveries releases, quarterly update decks and shareholder letters, 10-Q and 10-K",
       "path": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001318605"
     },
     {
@@ -75,7 +75,7 @@
             "constraints": {
               "required": true
             },
-            "description": "Total, or the model group as Tesla reported it: Model S, Model X, Model S/X, Model 3, Model 3/Y, Other Models. Groups change over time and overlap (for example Model S, Model X and Model S/X in 2015-2018): do not sum the non-Total rows. Use Total for a consistent series."
+            "description": "Total, or the model group as Tesla reported it: Model S, Model X, Model S/X, Model 3, Model 3/Y, Other Models. Groups change over time and overlap (for example Model S, Model X and Model S/X in 2018): do not sum the non-Total rows. Use Total for a consistent series."
           },
           {
             "name": "value",
@@ -94,7 +94,7 @@
           {
             "name": "source",
             "type": "string",
-            "description": "Kind of filing: production and deliveries release (8-K exhibit 99.1); quarterly update deck (earnings 8-K exhibit 99.1); 10-Q / 10-K year-to-date (derived: difference of consecutive year-to-date totals); 10-Q / 10-K text (quarterly production stated in the text); sum of model groups (derived: 2018 totals = exact Model S/X + Model 3)."
+            "description": "Kind of filing: production and deliveries release (8-K exhibit 99.1); quarterly update deck (earnings 8-K exhibit 99.1); shareholder letter (earnings 8-K exhibit 99.1, 2015-2017: final quarterly count stated in the letter); 10-Q / 10-K year-to-date (derived: difference of consecutive year-to-date totals); 10-Q / 10-K text (quarterly production stated in the text); sum of model groups (derived: 2018 delivery totals = exact Model S/X + Model 3)."
           },
           {
             "name": "accession",
@@ -194,7 +194,7 @@
             "constraints": {
               "required": true
             },
-            "description": "Total, or the model group as Tesla reported it: Model S, Model X, Model S/X, Model 3, Model 3/Y, Other Models. Groups change over time and overlap (for example Model S, Model X and Model S/X in 2015-2018): do not sum the non-Total rows. Use Total for a consistent series."
+            "description": "Total, or the model group as Tesla reported it: Model S, Model X, Model S/X, Model 3, Model 3/Y, Other Models. Groups change over time and overlap (for example Model S, Model X and Model S/X in 2018): do not sum the non-Total rows. Use Total for a consistent series."
           },
           {
             "name": "value",
@@ -213,7 +213,7 @@
           {
             "name": "source",
             "type": "string",
-            "description": "Kind of filing: production and deliveries release (8-K exhibit 99.1); quarterly update deck (earnings 8-K exhibit 99.1); 10-Q / 10-K year-to-date (derived: difference of consecutive year-to-date totals); 10-Q / 10-K text (quarterly production stated in the text); sum of model groups (derived: 2018 totals = exact Model S/X + Model 3)."
+            "description": "Kind of filing: production and deliveries release (8-K exhibit 99.1); quarterly update deck (earnings 8-K exhibit 99.1); shareholder letter (earnings 8-K exhibit 99.1, 2015-2017: final quarterly count stated in the letter); 10-Q / 10-K year-to-date (derived: difference of consecutive year-to-date totals); 10-Q / 10-K text (quarterly production stated in the text); sum of model groups (derived: 2018 delivery totals = exact Model S/X + Model 3)."
           },
           {
             "name": "accession",
@@ -239,6 +239,12 @@
             "type": "string",
             "description": "Where in the filing the value is: the table or operational-summary row, the verbatim quote, or the year-to-date sentences used."
           }
+        ],
+        "primaryKey": [
+          "quarter",
+          "measure",
+          "model_group",
+          "accession"
         ]
       }
     }

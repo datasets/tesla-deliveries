@@ -13,7 +13,9 @@
 // archive/filings.csv records the URL, byte size and sha256, and archive/extracts/<accession>.txt
 // keeps the text the build reads:
 //   - releases: the whole release as text, plus its tables (one row per line, cells tab-separated);
-//   - decks: each operational-summary row ("Total deliveries 1 2 3 4 5");
+//   - decks: each operational-summary row ("Total deliveries 1 2 3 4 5"); for shareholder letters
+//     before 2019 with no such row, each sentence naming a vehicle count with a production or
+//     delivery word (the build checks archive/letter-extract.csv quotes against these);
 //   - 10-Q/10-K: each sentence giving vehicles produced/delivered in the year or a quarter.
 // scripts/build.mjs rebuilds the CSVs from archive/ alone.
 //
@@ -73,6 +75,7 @@ const periodic = filings.filter((f) => (f.form === "10-Q" || f.form === "10-K") 
 // Patterns that pick the passages the build parses (the build applies them again).
 const DECK = /(Model S\/X|Model 3\/Y|Model 3|Other models|Total) (production|deliveries)(?:\(\d\))?((?: -?[\d,]+(?= ))+)/g;
 const YTD = /(?:In|For) (?:the (?:first half) of )?\d{4}, we (?:have )?produced (?:approximately )?[\d,]+ (?:consumer )?vehicles and delivered (?:approximately )?[\d,]+ (?:consumer )?vehicles(?: through the (?:first|second|third) quarter)?/g;
+const LETTER = /deliver|produc|manufactur/i;
 const QPROD = /(?:In the (?:first|second|third|fourth) quarter of \d{4}, we produced (?:approximately )?[\d,]+ vehicles|produced (?:approximately )?[\d,]+ vehicles in the (?:first|second|third|fourth) quarter of \d{4})/g;
 
 const manifest = [];
@@ -105,12 +108,19 @@ for (const f of eightKs.sort((a, b) => a.filingDate.localeCompare(b.filingDate))
       extract = `TEXT\n${text}\n` + ts.map((t, i) => `TABLE ${i + 1}\n` + t.map((r) => r.join("\t")).join("\n") + "\n").join("");
     }
   } else {
-    const rows = [...flatText(html).matchAll(DECK)].map((m) => m[0]);
+    const text = flatText(html);
+    const rows = [...text.matchAll(DECK)].map((m) => m[0]);
     if (rows.length) extract = rows.join("\n") + "\n";
+    else if (f.filingDate < "2019-01-01") {
+      // shareholder letters before 2019 state the final quarterly figures in prose (or a metrics table):
+      // keep each sentence that gives a vehicle count with a production or delivery word
+      const lines = text.split(/(?<=[.!?•])\s+/).map((l) => l.trim()).filter((l) => LETTER.test(l) && /\d{1,3},\d{3}/.test(l));
+      if (lines.length) extract = "LETTER\n" + lines.join("\n") + "\n";
+    }
   }
   const name = extract ? `extracts/${acc}.txt` : "";
   if (extract) { writeFileSync(join(ARCHIVE, name), extract); keep.add(`${acc}.txt`); }
-  manifest.push({ accession: acc, form: f.form, kind, filed: f.filingDate, report_date: f.reportDate, document: doc, url, bytes: buf.length, sha256: sha(buf), extract: name, note: extract ? "" : kind === "release" ? "no deliveries text" : "no text operational summary (image or absent)" });
+  manifest.push({ accession: acc, form: f.form, kind, filed: f.filingDate, report_date: f.reportDate, document: doc, url, bytes: buf.length, sha256: sha(buf), extract: name, note: extract ? (extract.startsWith("LETTER") ? "shareholder letter sentences" : "") : kind === "release" ? "no deliveries text" : "no text operational summary (image or absent)" });
   console.log(f.filingDate, acc, kind, doc, extract ? "extract" : "-");
 }
 

@@ -14,6 +14,8 @@
 //      and mostly rounded, so they are flagged approximate.
 //   2. Quarterly update decks (8-K exhibit 99.1 with the earnings): where the operational summary is
 //      text, exact figures for the last five quarters (three in early 2019: current, prior, year-ago).
+//      Before 2019 the shareholder letters state the final quarter's counts in prose instead:
+//      archive/letter-extract.csv, one row per figure with its verbatim quote (checked on every build).
 //   3. 10-Q/10-K: exact year-to-date totals ("we have produced X vehicles and delivered Y vehicles
 //      through the second quarter"), differenced into quarters; and quarterly production stated in
 //      2015-2016 text. Approximate ("approximately") year-to-date figures are skipped.
@@ -90,6 +92,24 @@ function prose() {
   return rows;
 }
 
+// Shareholder letters before 2019 give the final quarterly counts in prose ("Our final Q3 delivery
+// count was 24,821"), worded differently each time, so the figures are listed in
+// archive/letter-extract.csv with their verbatim quote; each quote must be one of the letter's
+// extracted sentences and contain the figure. These are exact counts.
+const LETTER = "shareholder letter";
+function letters() {
+  const rows = [];
+  for (const r of parseCsv(readFileSync(join(ARCHIVE, "letter-extract.csv"), "utf8"))) {
+    const f = byAcc[r.accession];
+    if (!f || f.kind !== "deck" || !f.extract) throw new Error(`no letter extract for ${r.accession}`);
+    const lines = extract(f).split("\n");
+    if (lines[0] !== "LETTER" || !lines.some((l) => l.includes(r.quote))) throw new Error(`quote not in letter ${r.accession}: ${r.quote}`);
+    if (!r.quote.includes(fmt(+r.value))) throw new Error(`value ${r.value} not in quote: ${r.quote}`);
+    rows.push(row(f, r.quarter, r.measure, r.model_group, +r.value, false, LETTER, r.quote));
+  }
+  return rows;
+}
+
 const DECK = /(Model S\/X|Model 3\/Y|Model 3|Other models|Total) (production|deliveries)(?:\(\d\))?((?: -?[\d,]+(?= ))+)/;
 
 function decks() {
@@ -97,7 +117,9 @@ function decks() {
   for (const f of filings.filter((f) => f.kind === "deck" && f.extract)) {
     const quarter = prevQuarter(f.filed);
     const seen = new Set();
-    for (const line of extract(f).trim().split("\n")) {
+    const text = extract(f);
+    if (text.startsWith("LETTER\n")) continue; // shareholder-letter sentences: see letters()
+    for (const line of text.trim().split("\n")) {
       const m = (line + " ").match(DECK);
       const key = `${m[1]}|${m[2]}`;
       if (seen.has(key)) continue;
@@ -169,7 +191,7 @@ function deriveTotals(out) {
 }
 
 const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
-const all = [...prose(), ...releases(), ...decks(), ...ytd(), ...quarterText()];
+const all = [...prose(), ...releases(), ...letters(), ...decks(), ...ytd(), ...quarterText()];
 all.sort((a, b) => cmp(a.quarter, b.quarter) || cmp(a.measure, b.measure) || cmp(a.model_group, b.model_group) || cmp(a.filed, b.filed));
 
 const keyOf = (r) => `${r.quarter}|${r.measure}|${r.model_group}`;

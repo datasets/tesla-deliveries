@@ -1,0 +1,6 @@
+Model S/X production 14,517 16,318 17,933 15,390 6,326
+Model 3/Y production 72,531 79,837 86,958 87,282 75,946
+Total production 87,048 96,155 104,891 102,672 82,272
+Model S/X deliveries 17,722 17,483 19,475 12,230 10,614
+Model 3/Y deliveries 77,634 79,703 92,620 76,266 80,277
+Total deliveries 95,356 97,186 112,095 88,496 90,891

@@ -1,0 +1,246 @@
+{
+  "name": "tesla-deliveries",
+  "title": "Tesla Vehicle Production and Deliveries, Quarterly, 2015-2026",
+  "description": "Tesla's quarterly vehicle production and deliveries, total and by model group, from Q1 2015 to Q3 2026, taken from Tesla's own SEC filings on EDGAR: the production and deliveries releases, the quarterly update decks and the 10-Q/10-K reports. Each row gives the exact figure where Tesla later published one, keeps the first-reported release figure alongside, and cites the filing's accession number and document URL. Updated quarterly from SEC EDGAR.",
+  "version": "1.0.0",
+  "status": "monitored",
+  "homepage": "https://github.com/datasets/tesla-deliveries",
+  "licenses": [
+    {
+      "name": "other-pd",
+      "title": "Public domain: factual figures from public SEC filings. Counts of vehicles are facts, which US copyright does not protect, and the SEC says \"Information presented on sec.gov is considered public information and may be copied or further distributed by users of the web site without the SEC's permission. Please consider appropriate citation to the SEC as the source.\"",
+      "path": "https://www.sec.gov/about/privacy-information"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tesla, Inc. filings on SEC EDGAR (CIK 0001318605): 8-K exhibit 99.1 production and deliveries releases and quarterly update decks, 10-Q and 10-K",
+      "path": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001318605"
+    },
+    {
+      "title": "SEC EDGAR submissions API (filing list used to find the filings)",
+      "path": "https://data.sec.gov/submissions/CIK0001318605.json"
+    }
+  ],
+  "keywords": [
+    "tesla",
+    "electric vehicles",
+    "cars",
+    "deliveries",
+    "production",
+    "sec",
+    "edgar",
+    "company data"
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "quarterly",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "resources": [
+    {
+      "name": "tesla-quarterly",
+      "path": "data/tesla-quarterly.csv",
+      "title": "Tesla production and deliveries by quarter and model group",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "One row per quarter, measure and model group: the latest exact figure Tesla published, otherwise the release figure (flagged approximate), with the first-reported figure alongside.",
+      "schema": {
+        "fields": [
+          {
+            "name": "quarter",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "pattern": "^\\d{4}Q[1-4]$"
+            },
+            "description": "Calendar quarter, e.g. 2026Q3 (Tesla's fiscal year is the calendar year)."
+          },
+          {
+            "name": "measure",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "production",
+                "deliveries"
+              ]
+            },
+            "description": "Vehicles produced, or delivered to customers, in the quarter."
+          },
+          {
+            "name": "model_group",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "description": "Total, or the model group as Tesla reported it: Model S, Model X, Model S/X, Model 3, Model 3/Y, Other Models. Groups change over time and overlap (for example Model S, Model X and Model S/X in 2015-2018): do not sum the non-Total rows. Use Total for a consistent series."
+          },
+          {
+            "name": "value",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            },
+            "description": "Number of vehicles."
+          },
+          {
+            "name": "approximate",
+            "type": "boolean",
+            "description": "true if the figure is a preliminary or rounded count from a production and deliveries release (delivery counts before 2022, or a hedged figure such as \"just over 22,000\")."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "Kind of filing: production and deliveries release (8-K exhibit 99.1); quarterly update deck (earnings 8-K exhibit 99.1); 10-Q / 10-K year-to-date (derived: difference of consecutive year-to-date totals); 10-Q / 10-K text (quarterly production stated in the text); sum of model groups (derived: 2018 totals = exact Model S/X + Model 3)."
+          },
+          {
+            "name": "accession",
+            "type": "string",
+            "constraints": {
+              "pattern": "^\\d{10}-\\d{2}-\\d{6}$"
+            },
+            "description": "SEC accession number of the filing the value comes from."
+          },
+          {
+            "name": "filing_url",
+            "type": "string",
+            "format": "uri",
+            "description": "URL of the document on EDGAR (the 8-K exhibit 99.1, or the 10-Q/10-K)."
+          },
+          {
+            "name": "filed",
+            "type": "date",
+            "description": "Date the filing was filed with the SEC."
+          },
+          {
+            "name": "first_reported_value",
+            "type": "integer",
+            "description": "The figure in the first filing that reported it: the production and deliveries release, where there is one."
+          },
+          {
+            "name": "first_reported_approximate",
+            "type": "boolean",
+            "description": "true if the first-reported figure was preliminary or rounded."
+          },
+          {
+            "name": "first_reported_accession",
+            "type": "string",
+            "constraints": {
+              "pattern": "^\\d{10}-\\d{2}-\\d{6}$"
+            },
+            "description": "SEC accession number of the first filing that reported the figure."
+          },
+          {
+            "name": "first_reported_url",
+            "type": "string",
+            "format": "uri",
+            "description": "URL of the first-reported document on EDGAR."
+          },
+          {
+            "name": "first_reported_filed",
+            "type": "date",
+            "description": "Filing date of the first-reported figure."
+          },
+          {
+            "name": "evidence",
+            "type": "string",
+            "description": "Where in the filing the value is: the table or operational-summary row, the verbatim quote, or the year-to-date sentences used."
+          }
+        ],
+        "primaryKey": [
+          "quarter",
+          "measure",
+          "model_group"
+        ]
+      }
+    },
+    {
+      "name": "tesla-all-reported",
+      "path": "data/tesla-all-reported.csv",
+      "title": "Every production and delivery figure found in every filing used (audit file)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Every figure found, one row per filing, quarter, measure and model group, with where it is in the filing. The same quarter appears once per filing that reports it.",
+      "schema": {
+        "fields": [
+          {
+            "name": "quarter",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "pattern": "^\\d{4}Q[1-4]$"
+            },
+            "description": "Calendar quarter, e.g. 2026Q3 (Tesla's fiscal year is the calendar year)."
+          },
+          {
+            "name": "measure",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "production",
+                "deliveries"
+              ]
+            },
+            "description": "Vehicles produced, or delivered to customers, in the quarter."
+          },
+          {
+            "name": "model_group",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "description": "Total, or the model group as Tesla reported it: Model S, Model X, Model S/X, Model 3, Model 3/Y, Other Models. Groups change over time and overlap (for example Model S, Model X and Model S/X in 2015-2018): do not sum the non-Total rows. Use Total for a consistent series."
+          },
+          {
+            "name": "value",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            },
+            "description": "Number of vehicles."
+          },
+          {
+            "name": "approximate",
+            "type": "boolean",
+            "description": "true if the figure is a preliminary or rounded count from a production and deliveries release (delivery counts before 2022, or a hedged figure such as \"just over 22,000\")."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "Kind of filing: production and deliveries release (8-K exhibit 99.1); quarterly update deck (earnings 8-K exhibit 99.1); 10-Q / 10-K year-to-date (derived: difference of consecutive year-to-date totals); 10-Q / 10-K text (quarterly production stated in the text); sum of model groups (derived: 2018 totals = exact Model S/X + Model 3)."
+          },
+          {
+            "name": "accession",
+            "type": "string",
+            "constraints": {
+              "pattern": "^\\d{10}-\\d{2}-\\d{6}$"
+            },
+            "description": "SEC accession number of the filing the value comes from."
+          },
+          {
+            "name": "filing_url",
+            "type": "string",
+            "format": "uri",
+            "description": "URL of the document on EDGAR (the 8-K exhibit 99.1, or the 10-Q/10-K)."
+          },
+          {
+            "name": "filed",
+            "type": "date",
+            "description": "Date the filing was filed with the SEC."
+          },
+          {
+            "name": "evidence",
+            "type": "string",
+            "description": "Where in the filing the value is: the table or operational-summary row, the verbatim quote, or the year-to-date sentences used."
+          }
+        ]
+      }
+    }
+  ]
+}

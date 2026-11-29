@@ -1,0 +1,4 @@
+Model S/X production 14,163 25,161 24,728 -44
+Model 3 production 62,975 61,394 9,766 3
+Model S/X deliveries 12,091 27,607 21,815 -56
+Model 3 deliveries 50,928 63,359 8,182 -20

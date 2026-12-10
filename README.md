@@ -1,3 +1,7 @@
+Tesla quarterly production and deliveries, total and by model group, from Q1 2015 to Q3 2026. Latest extracted figures and first-reported values are kept alongside SEC filing references. Updated quarterly.
+
+## Coverage and sources
+
 How many cars Tesla builds and delivers each quarter, total and by model group, from Q1 2015 to Q3 2026, taken from Tesla's own filings with the US Securities and Exchange Commission (SEC). Each figure is the latest exact one extracted from Tesla's filings, with the first-reported (often rounded) release figure kept alongside, and every row cites the filing's accession number and a link to the document on EDGAR. In Q3 2026 Tesla delivered 486,532 vehicles and produced 464,391.
 
 ## What stands out

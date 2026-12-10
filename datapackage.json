@@ -1,7 +1,7 @@
 {
   "name": "tesla-deliveries",
-  "title": "Tesla Vehicle Production and Deliveries, Quarterly, 2015-2026",
-  "description": "Tesla's quarterly vehicle production and deliveries, total and by model group, from Q1 2015 to Q3 2026, taken from Tesla's own SEC filings on EDGAR: the production and deliveries releases, the quarterly update decks and shareholder letters, and the 10-Q/10-K reports. Each row gives the latest exact figure extracted where available, keeps the first-reported release figure alongside, and cites the filing's accession number and document URL. Updated quarterly from SEC EDGAR.",
+  "title": "Tesla Vehicle Production and Deliveries by Quarter",
+  "description": "Tesla quarterly production and deliveries, total and by model group, from Q1 2015 to Q3 2026. Latest extracted figures and first-reported values are kept alongside SEC filing references. Updated quarterly.",
   "version": "1.0.0",
   "status": "monitored",
   "homepage": "https://github.com/datasets/tesla-deliveries",

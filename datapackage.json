@@ -1,7 +1,7 @@
 {
   "name": "tesla-deliveries",
   "title": "Tesla Vehicle Production and Deliveries by Quarter",
-  "description": "Tesla quarterly production and deliveries, total and by model group, from Q1 2015 to Q3 2026. Latest extracted figures and first-reported values are kept alongside SEC filing references. Updated quarterly.",
+  "description": "Tesla's yearly deliveries peaked at 1.8 million in 2023 and fell to 1.6 million in 2025. Quarterly production and deliveries, total and by model group, from Q1 2015 to Q3 2026, with first-reported values and SEC filing references. Updated quarterly.",
   "version": "1.0.0",
   "status": "monitored",
   "homepage": "https://github.com/datasets/tesla-deliveries",
@@ -273,7 +273,7 @@
         ],
         "mark": {
           "type": "bar",
-          "color": "#1d4ed8"
+          "color": "#111827"
         },
         "encoding": {
           "x": {

@@ -1,4 +1,4 @@
-Tesla quarterly production and deliveries, total and by model group, from Q1 2015 to Q3 2026. Latest extracted figures and first-reported values are kept alongside SEC filing references. Updated quarterly.
+Tesla's yearly deliveries peaked at 1.8 million in 2023 and fell to 1.6 million in 2025. Tesla quarterly production and deliveries, total and by model group, from Q1 2015 to Q3 2026. Latest extracted figures and first-reported values are kept alongside SEC filing references. Updated quarterly.
 
 ## Coverage and sources
 

@@ -2,7 +2,7 @@ Tesla's yearly deliveries peaked at 1.8 million in 2023 and fell to 1.6 million 
 
 ## Coverage and sources
 
-How many cars Tesla builds and delivers each quarter, total and by model group, from Q1 2015 to Q3 2026, taken from Tesla's own filings with the US Securities and Exchange Commission (SEC). Each figure is the latest exact one extracted from Tesla's filings, with the first-reported (often rounded) release figure kept alongside, and every row cites the filing's accession number and a link to the document on EDGAR. In Q3 2026 Tesla delivered 486,532 vehicles and produced 464,391.
+How many vehicles Tesla reports building and delivering each quarter, total and by model group, from Q1 2015 to Q3 2026, taken from Tesla's own filings with the US Securities and Exchange Commission (SEC). Each figure is the latest exact one extracted from Tesla's filings, with the first-reported (often rounded) release figure kept alongside, and every row cites the filing's accession number and a link to the document on EDGAR. In Q3 2026 Tesla delivered 486,532 vehicles and produced 464,391.
 
 ## What stands out
 
@@ -52,6 +52,7 @@ Each quarterly row takes the latest exact figure from (2) or (3) and otherwise t
 - **2018 delivery totals are derived.** Each is the sum of exact Model S/X and Model 3 deliveries (`source` = "sum of model groups (derived)"). Production totals come directly from releases. Annual totals match the 2018 10-K: 245,506 delivered and 254,530 produced.
 - **Model groups change and overlap, so do not sum the non-Total rows.** Model S and Model X are reported separately from Q4 2015 to 2018, and as Model S/X from 2018 to Q3 2023; Model 3 from Q3 2017 to 2019; Model 3/Y from Q1 2019 (the Q1 2020 deck relabels Q1 2019 as "Model 3/Y" although Model Y deliveries had not started); Other Models from Q4 2022 (the Q4 2023 deck relabels the Q4 2022 to Q3 2023 Model S/X figures as "Other models"). The filings do not say which models Other Models includes. Use `Total` for a consistent series.
 - From Q4 2020 to Q4 2021, delivery totals are exact, derived from consecutive year-to-date disclosures, while model-group delivery counts remain preliminary and do not sum to those totals. Most Model S and Model X delivery rows from Q4 2015 to 2018 are also preliminary release counts (`approximate` = true); the shareholder letters give exact ones only for Q4 2015 Model X and Q2 and Q3 2016.
+- **The counts are not everything Tesla builds.** Its release of 2 October 2026 says: "Vehicle production and delivery numbers represent passenger vehicles sold to customers." It does not say how many other vehicles are left out, or whether earlier quarters were counted the same way.
 - **Deliveries are not sales or registrations.** Tesla counts a car as delivered once it is transferred to the customer and the paperwork is complete; deliveries include vehicles subject to operating-lease accounting.
 - Tesla's fiscal year is the calendar year.
 

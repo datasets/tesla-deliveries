@@ -253,7 +253,7 @@
     {
       "name": "deliveries",
       "title": "Tesla's yearly deliveries peaked at 1.8 million in 2023 and fell to 1.6 million in 2025",
-      "description": "Vehicles delivered each quarter, 2015 to 2026.",
+      "description": "Vehicles delivered each year, 2015 to 2025.",
       "resources": [
         "tesla-quarterly"
       ],
@@ -267,8 +267,27 @@
             "filter": "datum.measure == 'deliveries' && datum.model_group == 'Total'"
           },
           {
-            "calculate": "datetime(toNumber(substring(datum.quarter,0,4)), (toNumber(substring(datum.quarter,5,6))-1)*3, 1)",
-            "as": "qdate"
+            "calculate": "toNumber(substring(datum.quarter,0,4))",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.value)",
+            "as": "n"
+          },
+          {
+            "filter": "datum.yr >= 2015 && datum.yr <= 2025"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "n",
+                "as": "cars"
+              }
+            ],
+            "groupby": [
+              "yr"
+            ]
           }
         ],
         "mark": {
@@ -277,20 +296,19 @@
         },
         "encoding": {
           "x": {
-            "field": "qdate",
-            "type": "temporal",
-            "timeUnit": "yearquarter",
+            "field": "yr",
+            "type": "ordinal",
             "axis": {
               "title": null,
-              "format": "%Y",
-              "tickCount": "year"
+              "labelAngle": 0,
+              "labelOverlap": true
             }
           },
           "y": {
-            "field": "value",
+            "field": "cars",
             "type": "quantitative",
             "axis": {
-              "title": "Vehicles delivered",
+              "title": "Vehicles delivered a year",
               "format": "~s"
             }
           }

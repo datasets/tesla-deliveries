@@ -8,6 +8,10 @@ How many cars Tesla builds and delivers each quarter, total and by model group, 
 
 Tesla delivered 1,742,908 vehicles in the four quarters to September 2026 (Q4 2025 to Q3 2026), 3.6% (65,673 vehicles) fewer than in its best four quarters, calendar 2023, when it delivered 1,808,581. The four-quarter total fell to 1,636,129 in calendar 2025 and has recovered since; deliveries in the first three quarters of 2026 (1,324,681) were 8.8% above the same quarters of 2025 (1,217,902). The biggest single quarter in the data is Q3 2025, with 497,099 deliveries; Q3 2026 (486,532) is the third biggest, after Q4 2024 (495,570).
 
+## Stories from this data
+
+- [Electric car sales grew 20% in 2025. Tesla's deliveries fell 8.6%](https://datahub.io/blog/ev-market-vs-tesla): The IEA counts more than 20 million electric cars sold in 2025, up 20%. Tesla delivered 1.64 million, its second yearly fall. Its 2026 deliveries to September are 8.8% up, level with 2023, but third-quarter deliveries fell 2.1%.
+
 ## Data
 
 - [`data/tesla-quarterly.csv`](data/tesla-quarterly.csv): one row per quarter, measure (`production` or `deliveries`) and model group (`Total` plus the groups Tesla reported), 280 rows. `value` is the exact figure if Tesla later published one, otherwise the release figure with `approximate` = true. `first_reported_value` and its filing (`first_reported_accession`, `first_reported_url`, `first_reported_filed`) give the figure as first announced. `source`, `accession`, `filing_url`, `filed` and `evidence` say where `value` comes from.
